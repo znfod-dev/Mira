@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:nana/core/utils/secure_storage_service.dart';
+import 'package:mira/core/utils/secure_storage_service.dart';
 
 class AuthInterceptor extends Interceptor {
   final SecureStorageService _secureStorageService;

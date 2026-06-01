@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nana/features/translate/data/translate_repository.dart';
+import 'package:mira/features/translate/data/translate_repository.dart';
 
 class TranslateScreen extends ConsumerStatefulWidget {
   const TranslateScreen({super.key});

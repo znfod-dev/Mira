@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:nana/features/auth/presentation/auth_notifier.dart';
+import 'package:mira/features/auth/presentation/auth_notifier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'router_refresh_notifier.g.dart';

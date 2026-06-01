@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nana/features/auth/presentation/auth_notifier.dart';
-import 'package:nana/features/auth/data/auth_repository.dart';
-import 'package:nana/features/auth/domain/auth_models.dart';
+import 'package:mira/features/auth/presentation/auth_notifier.dart';
+import 'package:mira/features/auth/data/auth_repository.dart';
+import 'package:mira/features/auth/domain/auth_models.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});

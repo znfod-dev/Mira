@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:nana/core/network/dio_client.dart';
-import 'package:nana/features/diary/domain/diary_models.dart';
+import 'package:mira/core/network/dio_client.dart';
+import 'package:mira/features/diary/domain/diary_models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'diary_repository.g.dart';
@@ -27,10 +27,10 @@ class DiaryRepository {
     final response = await _dio.get(
       '/diary/api/diaries',
       queryParameters: {
-        if (startDate != null) 'start_date': startDate,
-        if (endDate != null) 'end_date': endDate,
-        if (limit != null) 'limit': limit,
-        if (offset != null) 'offset': offset,
+        'start_date': ?startDate,
+        'end_date': ?endDate,
+        'limit': ?limit,
+        'offset': ?offset,
       },
     );
     return DiaryListResponse.fromJson(response.data);
@@ -76,7 +76,7 @@ class DiaryRepository {
       '/diary/api/conversations/$conversationId/messages',
       data: {
         'content': content,
-        if (imageUrl != null) 'image_url': imageUrl,
+        'image_url': ?imageUrl,
       },
     );
     return AiMessageResponse.fromJson(response.data);

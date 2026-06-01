@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:nana/features/diary/data/diary_repository.dart';
-import 'package:nana/features/diary/domain/diary_models.dart';
+import 'package:mira/features/diary/data/diary_repository.dart';
+import 'package:mira/features/diary/domain/diary_models.dart';
 
 class DiaryDetailScreen extends ConsumerStatefulWidget {
   final int diaryId;

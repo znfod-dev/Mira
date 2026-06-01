@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nana/features/diary/presentation/chat_notifier.dart';
+import 'package:mira/features/diary/presentation/chat_notifier.dart';
 
 class CreateDiarySheet extends ConsumerStatefulWidget {
   const CreateDiarySheet({super.key});

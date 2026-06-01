@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:nana/features/diary/data/diary_repository.dart';
-import 'package:nana/features/diary/domain/diary_models.dart';
+import 'package:mira/features/diary/data/diary_repository.dart';
+import 'package:mira/features/diary/domain/diary_models.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});

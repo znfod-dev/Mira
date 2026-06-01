@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:nana/core/network/dio_client.dart';
+import 'package:mira/core/network/dio_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'translate_repository.g.dart';

@@ -1,6 +1,6 @@
-import 'package:nana/core/utils/secure_storage_service.dart';
-import 'package:nana/features/auth/data/auth_repository.dart';
-import 'package:nana/features/auth/domain/auth_models.dart';
+import 'package:mira/core/utils/secure_storage_service.dart';
+import 'package:mira/features/auth/data/auth_repository.dart';
+import 'package:mira/features/auth/domain/auth_models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth_notifier.g.dart';

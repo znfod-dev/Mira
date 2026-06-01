@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:nana/features/diary/domain/diary_models.dart';
-import 'package:nana/features/diary/presentation/chat_notifier.dart';
-import 'package:nana/features/diary/presentation/create_diary_sheet.dart';
+import 'package:mira/features/diary/domain/diary_models.dart';
+import 'package:mira/features/diary/presentation/chat_notifier.dart';
+import 'package:mira/features/diary/presentation/create_diary_sheet.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key});

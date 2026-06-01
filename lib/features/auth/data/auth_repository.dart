@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:nana/core/network/dio_client.dart';
-import 'package:nana/features/auth/domain/auth_models.dart';
+import 'package:mira/core/network/dio_client.dart';
+import 'package:mira/features/auth/domain/auth_models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth_repository.g.dart';

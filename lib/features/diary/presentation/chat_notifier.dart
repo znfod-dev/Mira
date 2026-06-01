@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
-import 'package:nana/features/diary/data/diary_repository.dart';
-import 'package:nana/features/diary/domain/diary_models.dart';
+import 'package:mira/features/diary/data/diary_repository.dart';
+import 'package:mira/features/diary/domain/diary_models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'chat_notifier.g.dart';
