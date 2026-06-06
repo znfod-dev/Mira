@@ -24,7 +24,7 @@ Dio dio(Ref ref) {
   );
 
   dio.interceptors.addAll([
-    AuthInterceptor(secureStorageService),
+    AuthInterceptor(secureStorageService, ref),
     LogInterceptor(requestBody: true, responseBody: true),
   ]);
 
