@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 
 class ManualDiaryWriteScreen extends ConsumerStatefulWidget {
   const ManualDiaryWriteScreen({super.key});
@@ -25,11 +25,12 @@ class _ManualDiaryWriteScreenState
   }
 
   Future<void> _save() async {
+    final s = S(ref.read(localeProvider));
     if (_titleController.text.trim().isEmpty ||
         _contentController.text.trim().isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('제목과 내용을 모두 입력해주세요.')));
+      ).showSnackBar(SnackBar(content: Text(s.enterTitleContent)));
       return;
     }
 
@@ -47,7 +48,7 @@ class _ManualDiaryWriteScreenState
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('저장 실패: $e')));
+        ).showSnackBar(SnackBar(content: Text('${s.saveFailed}: $e')));
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -56,9 +57,10 @@ class _ManualDiaryWriteScreenState
 
   @override
   Widget build(BuildContext context) {
+    final s = S(ref.watch(localeProvider));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('일기 쓰기'),
+        title: Text(s.writeDiaryTitle),
         actions: [
           IconButton(
             icon: _isLoading
@@ -77,8 +79,8 @@ class _ManualDiaryWriteScreenState
         child: Column(
           children: [
             ListTile(
-              title: const Text('날짜 선택'),
-              subtitle: Text(DateFormat('yyyy-MM-dd').format(_selectedDate)),
+              title: Text(s.selectDate),
+              subtitle: Text(s.shortDate(_selectedDate)),
               trailing: const Icon(Icons.calendar_today),
               onTap: () async {
                 final date = await showDatePicker(
@@ -93,10 +95,11 @@ class _ManualDiaryWriteScreenState
             const Divider(),
             TextField(
               controller: _titleController,
-              decoration: const InputDecoration(
-                hintText: '제목',
+              decoration: InputDecoration(
+                hintText: s.titleHint,
                 border: InputBorder.none,
-                hintStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                hintStyle: const TextStyle(
+                    fontSize: 20, fontWeight: FontWeight.bold),
               ),
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
@@ -104,8 +107,8 @@ class _ManualDiaryWriteScreenState
             TextField(
               controller: _contentController,
               maxLines: null,
-              decoration: const InputDecoration(
-                hintText: '오늘 하루는 어땠나요?',
+              decoration: InputDecoration(
+                hintText: s.contentHint,
                 border: InputBorder.none,
               ),
             ),

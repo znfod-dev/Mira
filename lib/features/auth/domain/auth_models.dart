@@ -31,6 +31,8 @@ abstract class UserProfile with _$UserProfile {
     String? familyComposition,
     String? pets,
     String? country,           // "KR", "VN", "US", "JP", "WW"
+    String? language,          // "ko", "en", "ja", "vi", "zh"
+    bool? memoryEnabled,       // 대화 기억 on/off
     String? profileImageUrl,
   }) = _UserProfile;
 

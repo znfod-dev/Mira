@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/diary/domain/diary_models.dart';
 import 'package:mira/features/diary/presentation/chat_notifier.dart';
 import 'package:mira/features/diary/presentation/create_diary_sheet.dart';
@@ -34,8 +35,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       _scrollToBottom();
     } catch (e) {
       if (!mounted) return;
+      final s = S(ref.read(localeProvider));
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('메시지 전송 실패: $e')),
+        SnackBar(content: Text('${s.sendFailed}: $e')),
       );
     }
   }
@@ -63,16 +65,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
-  Widget _buildQualityHint(List<MessageResponse> messages) {
+  Widget _buildQualityHint(S s, List<MessageResponse> messages) {
     if (messages.isEmpty) return const SizedBox.shrink();
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(8),
       color: Colors.amber[50],
-      child: const Text(
-        '조금 더 대화를 나누면 더 좋은 일기를 만들 수 있어요.',
+      child: Text(
+        s.qualityHint,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, color: Colors.amber),
+        style: const TextStyle(fontSize: 12, color: Colors.amber),
       ),
     );
   }
@@ -88,7 +90,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 
-  Widget _buildInputBar() {
+  Widget _buildInputBar(S s) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(
@@ -102,9 +104,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           Expanded(
             child: TextField(
               controller: _messageController,
-              decoration: const InputDecoration(
-                hintText: '메시지를 입력하세요...',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: s.messageHint,
+                border: const OutlineInputBorder(),
               ),
               onSubmitted: (_) => _sendMessage(),
             ),
@@ -120,11 +122,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S(ref.watch(localeProvider));
     final chatState = ref.watch(chatProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI와의 대화'),
+        title: Text(s.chatTitle),
         actions: [
           chatState.when(
             data: (conv) {
@@ -132,7 +135,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               return TextButton(
                 onPressed: isSufficient ? _showCreateDiarySheet : null,
                 child: Text(
-                  '일기 만들기',
+                  s.createDiary,
                   style: TextStyle(color: isSufficient ? null : Colors.grey),
                 ),
               );
@@ -147,14 +150,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           final messages = conversation?.messages ?? [];
           return Column(
             children: [
-              _buildQualityHint(messages),
+              _buildQualityHint(s, messages),
               _buildMessageList(messages),
-              _buildInputBar(),
+              _buildInputBar(s),
             ],
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Error: $err')),
+        error: (err, stack) => Center(child: Text('${s.error}: $err')),
       ),
     );
   }

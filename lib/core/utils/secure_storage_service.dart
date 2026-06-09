@@ -14,6 +14,7 @@ class SecureStorageService {
   SecureStorageService(this._storage);
 
   static const _tokenKey = 'jwt_token';
+  static const _languageKey = 'app_language';
 
   Future<void> saveToken(String token) async {
     await _storage.write(key: _tokenKey, value: token);
@@ -25,5 +26,13 @@ class SecureStorageService {
 
   Future<void> deleteToken() async {
     await _storage.delete(key: _tokenKey);
+  }
+
+  Future<void> saveLanguage(String code) async {
+    await _storage.write(key: _languageKey, value: code);
+  }
+
+  Future<String?> getLanguage() async {
+    return await _storage.read(key: _languageKey);
   }
 }

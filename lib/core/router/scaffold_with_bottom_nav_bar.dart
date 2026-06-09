@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 
-class ScaffoldWithBottomNavBar extends StatelessWidget {
+class ScaffoldWithBottomNavBar extends ConsumerWidget {
   const ScaffoldWithBottomNavBar({
     required this.navigationShell,
     super.key,
@@ -10,15 +12,21 @@ class ScaffoldWithBottomNavBar extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = S(ref.watch(localeProvider));
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: navigationShell.currentIndex,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: '홈'),
-          BottomNavigationBarItem(icon: Icon(Icons.translate), label: '번역'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: '프로필'),
+        items: [
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.home),
+            label: s.navHome,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings),
+            label: s.navSettings,
+          ),
         ],
         onTap: (index) => _onTap(context, index),
       ),

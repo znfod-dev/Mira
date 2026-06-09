@@ -38,13 +38,16 @@ class AuthNotifier extends _$AuthNotifier {
 
   Future<void> login(String username, String password) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
+    try {
       final authRepo = ref.read(authRepositoryProvider);
       final response = await authRepo.login(username, password);
-      
+
       await ref.read(secureStorageServiceProvider).saveToken(response.accessToken);
-      return response.user;
-    });
+      state = AsyncData(response.user);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
+    }
   }
 
   Future<void> signup({

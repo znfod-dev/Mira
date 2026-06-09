@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/diary/data/diary_repository.dart';
 import 'package:mira/features/diary/domain/diary_models.dart';
 
@@ -10,17 +10,10 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final s = S(ref.watch(localeProvider));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Overmind'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () {
-              // ref.read(authNotifierProvider.notifier).logout();
-            },
-          ),
-        ],
+        title: Text(s.appTitle),
       ),
       body: FutureBuilder<DiaryListResponse>(
         future: ref.read(diaryRepositoryProvider).getDiaries(),
@@ -29,14 +22,14 @@ class HomeScreen extends ConsumerWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(child: Text('에러 발생: ${snapshot.error}'));
+            return Center(child: Text('${s.error}: ${snapshot.error}'));
           }
 
           final diaries = snapshot.data?.entries ?? [];
 
           if (diaries.isEmpty) {
-            return const Center(
-              child: Text('AI와 대화를 나누고 첫 일기를 만들어보세요'),
+            return Center(
+              child: Text(s.emptyDiary),
             );
           }
 
@@ -49,7 +42,7 @@ class HomeScreen extends ConsumerWidget {
                 child: ListTile(
                   title: Text(diary.title),
                   subtitle: Text(
-                    '${DateFormat('yyyy-MM-dd').format(diary.entryDate)} | ${diary.mood ?? ""}',
+                    '${s.shortDate(diary.entryDate)} | ${diary.mood ?? ""}',
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/diary/detail/${diary.id}'),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/diary/data/diary_repository.dart';
 import 'package:mira/features/diary/domain/diary_models.dart';
 
@@ -24,13 +24,14 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S(ref.watch(localeProvider));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('일기 상세'),
+        title: Text(s.diaryDetailTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            onPressed: () => _showDeleteConfirm(context),
+            onPressed: () => _showDeleteConfirm(context, s),
           ),
         ],
       ),
@@ -41,19 +42,20 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(child: Text('일기를 불러올 수 없습니다: ${snapshot.error}'));
+            return Center(
+                child: Text('${s.diaryLoadFailed}: ${snapshot.error}'));
           }
           if (!snapshot.hasData) {
-            return const Center(child: Text('일기를 찾을 수 없습니다.'));
+            return Center(child: Text(s.diaryNotFound));
           }
 
-          return _buildDiaryBody(snapshot.data!);
+          return _buildDiaryBody(s, snapshot.data!);
         },
       ),
     );
   }
 
-  Widget _buildDiaryBody(DiaryEntry diary) {
+  Widget _buildDiaryBody(S s, DiaryEntry diary) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -65,11 +67,12 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            DateFormat('yyyy년 MM월 dd일').format(diary.entryDate),
+            s.fullDate(diary.entryDate),
             style: const TextStyle(color: Colors.grey),
           ),
           const SizedBox(height: 16),
-          if (diary.mood != null || diary.summary != null) _buildMoodCard(diary),
+          if (diary.mood != null || diary.summary != null)
+            _buildMoodCard(s, diary),
           const SizedBox(height: 24),
           Text(
             diary.content,
@@ -83,7 +86,7 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
                   // TODO: Show conversation history
                 },
                 icon: const Icon(Icons.chat_bubble_outline),
-                label: const Text('관련 대화 보기'),
+                label: Text(s.viewConversation),
               ),
             ),
         ],
@@ -91,7 +94,7 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
     );
   }
 
-  Widget _buildMoodCard(DiaryEntry diary) {
+  Widget _buildMoodCard(S s, DiaryEntry diary) {
     return Card(
       color: Colors.blue[50],
       child: Padding(
@@ -104,13 +107,13 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
                 children: [
                   const Icon(Icons.face, color: Colors.blue),
                   const SizedBox(width: 8),
-                  Text('AI 분석 감정: ${diary.mood}'),
+                  Text('${s.aiMood}: ${diary.mood}'),
                 ],
               ),
             if (diary.mood != null && diary.summary != null) const SizedBox(height: 12),
             if (diary.summary != null)
               Text(
-                '요약: ${diary.summary}',
+                '${s.summary}: ${diary.summary}',
                 style: const TextStyle(fontWeight: FontWeight.w500),
               ),
           ],
@@ -119,14 +122,15 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
     );
   }
 
-  void _showDeleteConfirm(BuildContext context) {
+  void _showDeleteConfirm(BuildContext context, S s) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('일기 삭제'),
-        content: const Text('이 일기를 정말로 삭제하시겠습니까?'),
+        title: Text(s.deleteDiaryTitle),
+        content: Text(s.deleteDiaryMsg),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),
+          TextButton(
+              onPressed: () => Navigator.pop(context), child: Text(s.cancel)),
           TextButton(
             onPressed: () async {
               // await ref.read(diaryRepositoryProvider).deleteDiary(widget.diaryId);
@@ -135,7 +139,7 @@ class _DiaryDetailScreenState extends ConsumerState<DiaryDetailScreen> {
                 Navigator.pop(context);
               }
             },
-            child: const Text('삭제', style: TextStyle(color: Colors.red)),
+            child: Text(s.delete, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),

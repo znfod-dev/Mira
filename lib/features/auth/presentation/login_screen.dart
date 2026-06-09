@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/auth/presentation/auth_notifier.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -14,6 +16,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -22,29 +25,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _login() async {
-    if (_formKey.currentState?.validate() ?? false) {
-      try {
-        await ref.read(authProvider.notifier).login(
-              _usernameController.text.trim(),
-              _passwordController.text,
-            );
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(e.toString())),
-          );
-        }
+  String _errorMessage(Object e) {
+    if (e is DioException) {
+      final data = e.response?.data;
+      if (data is Map && data['detail'] is Map) {
+        final message = data['detail']['message'];
+        if (message is String && message.isNotEmpty) return message;
       }
+    }
+    return S(ref.read(localeProvider)).loginFailed;
+  }
+
+  Future<void> _login() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    setState(() => _isLoading = true);
+    try {
+      await ref.read(authProvider.notifier).login(
+            _usernameController.text.trim(),
+            _passwordController.text,
+          );
+      if (mounted) context.go('/home');
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(_errorMessage(e))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authProvider);
-
+    final s = S(ref.watch(localeProvider));
     return Scaffold(
-      appBar: AppBar(title: const Text('로그인')),
+      appBar: AppBar(title: Text(s.loginTitle)),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -55,34 +72,38 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             children: [
               TextFormField(
                 controller: _usernameController,
-                decoration: const InputDecoration(
-                  labelText: '사용자명',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: s.username,
+                  border: const OutlineInputBorder(),
                 ),
                 validator: (value) =>
-                    (value == null || value.isEmpty) ? '사용자명을 입력하세요' : null,
+                    (value == null || value.isEmpty) ? s.enterUsername : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _passwordController,
-                decoration: const InputDecoration(
-                  labelText: '비밀번호',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: s.password,
+                  border: const OutlineInputBorder(),
                 ),
                 obscureText: true,
                 validator: (value) =>
-                    (value == null || value.isEmpty) ? '비밀번호를 입력하세요' : null,
+                    (value == null || value.isEmpty) ? s.enterPassword : null,
               ),
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: authState.isLoading ? null : _login,
-                child: authState.isLoading
-                    ? const CircularProgressIndicator()
-                    : const Text('로그인'),
+                onPressed: _isLoading ? null : _login,
+                child: _isLoading
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(s.loginTitle),
               ),
               TextButton(
                 onPressed: () => context.push('/signup'),
-                child: const Text('회원가입하기'),
+                child: Text(s.goSignup),
               ),
             ],
           ),

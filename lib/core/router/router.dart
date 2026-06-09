@@ -10,20 +10,19 @@ import 'package:mira/features/diary/presentation/chat_screen.dart';
 import 'package:mira/features/diary/presentation/diary_detail_screen.dart';
 import 'package:mira/features/diary/presentation/home_screen.dart';
 import 'package:mira/features/diary/presentation/manual_diary_write_screen.dart';
-import 'package:mira/features/translate/presentation/translate_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'router.g.dart';
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
-  final authState = ref.watch(authProvider);
   final refreshNotifier = ref.watch(routerRefreshProvider.notifier);
 
   return GoRouter(
     initialLocation: '/',
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
+      final authState = ref.read(authProvider);
       if (authState.isLoading) return null;
 
       final bool loggedIn = authState.value != null;
@@ -58,14 +57,6 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: '/home',
                 builder: (context, state) => const HomeScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/translate',
-                builder: (context, state) => const TranslateScreen(),
               ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/diary/presentation/chat_notifier.dart';
 
 class CreateDiarySheet extends ConsumerStatefulWidget {
@@ -21,6 +22,7 @@ class _CreateDiarySheetState extends ConsumerState<CreateDiarySheet> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S(ref.watch(localeProvider));
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -32,37 +34,37 @@ class _CreateDiarySheetState extends ConsumerState<CreateDiarySheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            '이 대화를 바탕으로 일기를 만들까요?',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Text(
+            s.createDiaryQ,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
           TextField(
             controller: _titleController,
-            decoration: const InputDecoration(
-              labelText: '일기 제목',
-              border: OutlineInputBorder(),
-              hintText: '예: 즐거운 카페 나들이',
+            decoration: InputDecoration(
+              labelText: s.diaryTitle,
+              border: const OutlineInputBorder(),
+              hintText: s.diaryTitleHint,
             ),
           ),
           const SizedBox(height: 20),
-          const Text('일기 길이 선택'),
+          Text(s.diaryLength),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             children: [
               ChoiceChip(
-                label: const Text('짧게'),
+                label: Text(s.lengthShort),
                 selected: _lengthType == 'summary',
                 onSelected: (val) => setState(() => _lengthType = 'summary'),
               ),
               ChoiceChip(
-                label: const Text('보통'),
+                label: Text(s.lengthNormal),
                 selected: _lengthType == 'normal',
                 onSelected: (val) => setState(() => _lengthType = 'normal'),
               ),
               ChoiceChip(
-                label: const Text('길게'),
+                label: Text(s.lengthLong),
                 selected: _lengthType == 'detailed',
                 onSelected: (val) => setState(() => _lengthType = 'detailed'),
               ),
@@ -73,7 +75,7 @@ class _CreateDiarySheetState extends ConsumerState<CreateDiarySheet> {
             onPressed: () async {
               if (_titleController.text.trim().isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('제목을 입력해주세요.')),
+                  SnackBar(content: Text(s.enterTitle)),
                 );
                 return;
               }
@@ -88,12 +90,12 @@ class _CreateDiarySheetState extends ConsumerState<CreateDiarySheet> {
               } catch (e) {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('생성 실패: $e')),
+                    SnackBar(content: Text('${s.createFailed}: $e')),
                   );
                 }
               }
             },
-            child: const Text('생성하기'),
+            child: Text(s.create),
           ),
           const SizedBox(height: 20),
         ],

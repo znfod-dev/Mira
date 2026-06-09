@@ -42,7 +42,7 @@ final class RouterRefreshNotifierProvider
 }
 
 String _$routerRefreshNotifierHash() =>
-    r'360c71041e8f3fe3af3102507fc3bbd63cacb203';
+    r'd32bb5b812f8814874b9030b2f51c390e6ad8e50';
 
 abstract class _$RouterRefreshNotifier extends $Notifier<void> {
   void build();

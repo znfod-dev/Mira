@@ -11,8 +11,8 @@ _MessageResponse _$MessageResponseFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       role: json['role'] as String,
       content: json['content'] as String,
-      imageUrl: json['imageUrl'] as String?,
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      imageUrl: json['image_url'] as String?,
+      createdAt: DateTime.parse(json['created_at'] as String),
     );
 
 Map<String, dynamic> _$MessageResponseToJson(_MessageResponse instance) =>
@@ -20,20 +20,20 @@ Map<String, dynamic> _$MessageResponseToJson(_MessageResponse instance) =>
       'id': instance.id,
       'role': instance.role,
       'content': instance.content,
-      'imageUrl': instance.imageUrl,
-      'createdAt': instance.createdAt.toIso8601String(),
+      'image_url': instance.imageUrl,
+      'created_at': instance.createdAt.toIso8601String(),
     };
 
 _ConversationResponse _$ConversationResponseFromJson(
   Map<String, dynamic> json,
 ) => _ConversationResponse(
   id: (json['id'] as num).toInt(),
-  userId: (json['userId'] as num).toInt(),
-  entryDate: DateTime.parse(json['entryDate'] as String),
-  startedAt: DateTime.parse(json['startedAt'] as String),
-  endedAt: json['endedAt'] == null
+  userId: (json['user_id'] as num).toInt(),
+  entryDate: DateTime.parse(json['entry_date'] as String),
+  startedAt: DateTime.parse(json['started_at'] as String),
+  endedAt: json['ended_at'] == null
       ? null
-      : DateTime.parse(json['endedAt'] as String),
+      : DateTime.parse(json['ended_at'] as String),
   status: json['status'] as String,
   messages:
       (json['messages'] as List<dynamic>?)
@@ -46,10 +46,10 @@ Map<String, dynamic> _$ConversationResponseToJson(
   _ConversationResponse instance,
 ) => <String, dynamic>{
   'id': instance.id,
-  'userId': instance.userId,
-  'entryDate': instance.entryDate.toIso8601String(),
-  'startedAt': instance.startedAt.toIso8601String(),
-  'endedAt': instance.endedAt?.toIso8601String(),
+  'user_id': instance.userId,
+  'entry_date': instance.entryDate.toIso8601String(),
+  'started_at': instance.startedAt.toIso8601String(),
+  'ended_at': instance.endedAt?.toIso8601String(),
   'status': instance.status,
   'messages': instance.messages,
 };
@@ -57,72 +57,72 @@ Map<String, dynamic> _$ConversationResponseToJson(
 _ConversationQualityInfo _$ConversationQualityInfoFromJson(
   Map<String, dynamic> json,
 ) => _ConversationQualityInfo(
-  isSufficient: json['isSufficient'] as bool,
-  qualityLevel: json['qualityLevel'] as String,
-  userMessageCount: (json['userMessageCount'] as num).toInt(),
-  totalUserContentLength: (json['totalUserContentLength'] as num).toInt(),
-  avgUserMessageLength: (json['avgUserMessageLength'] as num).toDouble(),
-  feedbackMessage: json['feedbackMessage'] as String,
+  isSufficient: json['is_sufficient'] as bool,
+  qualityLevel: json['quality_level'] as String,
+  userMessageCount: (json['user_message_count'] as num).toInt(),
+  totalUserContentLength: (json['total_user_content_length'] as num).toInt(),
+  avgUserMessageLength: (json['avg_user_message_length'] as num).toDouble(),
+  feedbackMessage: json['feedback_message'] as String,
 );
 
 Map<String, dynamic> _$ConversationQualityInfoToJson(
   _ConversationQualityInfo instance,
 ) => <String, dynamic>{
-  'isSufficient': instance.isSufficient,
-  'qualityLevel': instance.qualityLevel,
-  'userMessageCount': instance.userMessageCount,
-  'totalUserContentLength': instance.totalUserContentLength,
-  'avgUserMessageLength': instance.avgUserMessageLength,
-  'feedbackMessage': instance.feedbackMessage,
+  'is_sufficient': instance.isSufficient,
+  'quality_level': instance.qualityLevel,
+  'user_message_count': instance.userMessageCount,
+  'total_user_content_length': instance.totalUserContentLength,
+  'avg_user_message_length': instance.avgUserMessageLength,
+  'feedback_message': instance.feedbackMessage,
 };
 
 _AiMessageResponse _$AiMessageResponseFromJson(Map<String, dynamic> json) =>
     _AiMessageResponse(
-      messageId: (json['messageId'] as num).toInt(),
+      messageId: (json['message_id'] as num).toInt(),
       content: json['content'] as String,
-      imageUrl: json['imageUrl'] as String?,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      qualityInfo: json['qualityInfo'] == null
+      imageUrl: json['image_url'] as String?,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      qualityInfo: json['quality_info'] == null
           ? null
           : ConversationQualityInfo.fromJson(
-              json['qualityInfo'] as Map<String, dynamic>,
+              json['quality_info'] as Map<String, dynamic>,
             ),
     );
 
 Map<String, dynamic> _$AiMessageResponseToJson(_AiMessageResponse instance) =>
     <String, dynamic>{
-      'messageId': instance.messageId,
+      'message_id': instance.messageId,
       'content': instance.content,
-      'imageUrl': instance.imageUrl,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'qualityInfo': instance.qualityInfo,
+      'image_url': instance.imageUrl,
+      'created_at': instance.createdAt.toIso8601String(),
+      'quality_info': instance.qualityInfo,
     };
 
 _DiaryEntry _$DiaryEntryFromJson(Map<String, dynamic> json) => _DiaryEntry(
   id: (json['id'] as num).toInt(),
-  userId: (json['userId'] as num).toInt(),
+  userId: (json['user_id'] as num).toInt(),
   title: json['title'] as String,
   content: json['content'] as String,
-  entryDate: DateTime.parse(json['entryDate'] as String),
-  lengthType: json['lengthType'] as String,
-  conversationId: (json['conversationId'] as num?)?.toInt(),
+  entryDate: DateTime.parse(json['entry_date'] as String),
+  lengthType: json['length_type'] as String,
+  conversationId: (json['conversation_id'] as num?)?.toInt(),
   mood: json['mood'] as String?,
   summary: json['summary'] as String?,
-  createdAt: DateTime.parse(json['createdAt'] as String),
+  createdAt: DateTime.parse(json['created_at'] as String),
 );
 
 Map<String, dynamic> _$DiaryEntryToJson(_DiaryEntry instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'userId': instance.userId,
+      'user_id': instance.userId,
       'title': instance.title,
       'content': instance.content,
-      'entryDate': instance.entryDate.toIso8601String(),
-      'lengthType': instance.lengthType,
-      'conversationId': instance.conversationId,
+      'entry_date': instance.entryDate.toIso8601String(),
+      'length_type': instance.lengthType,
+      'conversation_id': instance.conversationId,
       'mood': instance.mood,
       'summary': instance.summary,
-      'createdAt': instance.createdAt.toIso8601String(),
+      'created_at': instance.createdAt.toIso8601String(),
     };
 
 _DiaryListResponse _$DiaryListResponseFromJson(Map<String, dynamic> json) =>

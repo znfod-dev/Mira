@@ -11,9 +11,9 @@ _UserInfo _$UserInfoFromJson(Map<String, dynamic> json) => _UserInfo(
   email: json['email'] as String,
   username: json['username'] as String,
   role: json['role'] as String,
-  isActive: json['isActive'] as bool,
-  isBlocked: json['isBlocked'] as bool,
-  createdAt: DateTime.parse(json['createdAt'] as String),
+  isActive: json['is_active'] as bool,
+  isBlocked: json['is_blocked'] as bool,
+  createdAt: DateTime.parse(json['created_at'] as String),
 );
 
 Map<String, dynamic> _$UserInfoToJson(_UserInfo instance) => <String, dynamic>{
@@ -21,52 +21,56 @@ Map<String, dynamic> _$UserInfoToJson(_UserInfo instance) => <String, dynamic>{
   'email': instance.email,
   'username': instance.username,
   'role': instance.role,
-  'isActive': instance.isActive,
-  'isBlocked': instance.isBlocked,
-  'createdAt': instance.createdAt.toIso8601String(),
+  'is_active': instance.isActive,
+  'is_blocked': instance.isBlocked,
+  'created_at': instance.createdAt.toIso8601String(),
 };
 
 _UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => _UserProfile(
   id: (json['id'] as num).toInt(),
-  userId: (json['userId'] as num).toInt(),
+  userId: (json['user_id'] as num).toInt(),
   nickname: json['nickname'] as String?,
-  birthDate: json['birthDate'] == null
+  birthDate: json['birth_date'] == null
       ? null
-      : DateTime.parse(json['birthDate'] as String),
+      : DateTime.parse(json['birth_date'] as String),
   gender: json['gender'] as String?,
   job: json['job'] as String?,
   hobbies: json['hobbies'] as String?,
-  familyComposition: json['familyComposition'] as String?,
+  familyComposition: json['family_composition'] as String?,
   pets: json['pets'] as String?,
   country: json['country'] as String?,
-  profileImageUrl: json['profileImageUrl'] as String?,
+  language: json['language'] as String?,
+  memoryEnabled: json['memory_enabled'] as bool?,
+  profileImageUrl: json['profile_image_url'] as String?,
 );
 
 Map<String, dynamic> _$UserProfileToJson(_UserProfile instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'userId': instance.userId,
+      'user_id': instance.userId,
       'nickname': instance.nickname,
-      'birthDate': instance.birthDate?.toIso8601String(),
+      'birth_date': instance.birthDate?.toIso8601String(),
       'gender': instance.gender,
       'job': instance.job,
       'hobbies': instance.hobbies,
-      'familyComposition': instance.familyComposition,
+      'family_composition': instance.familyComposition,
       'pets': instance.pets,
       'country': instance.country,
-      'profileImageUrl': instance.profileImageUrl,
+      'language': instance.language,
+      'memory_enabled': instance.memoryEnabled,
+      'profile_image_url': instance.profileImageUrl,
     };
 
 _TokenResponse _$TokenResponseFromJson(Map<String, dynamic> json) =>
     _TokenResponse(
-      accessToken: json['accessToken'] as String,
-      tokenType: json['tokenType'] as String,
+      accessToken: json['access_token'] as String,
+      tokenType: json['token_type'] as String,
       user: UserInfo.fromJson(json['user'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$TokenResponseToJson(_TokenResponse instance) =>
     <String, dynamic>{
-      'accessToken': instance.accessToken,
-      'tokenType': instance.tokenType,
+      'access_token': instance.accessToken,
+      'token_type': instance.tokenType,
       'user': instance.user,
     };

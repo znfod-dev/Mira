@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/auth/presentation/auth_notifier.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -13,6 +14,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   final _emailController = TextEditingController();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _passwordConfirmController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   String _selectedCountry = 'KR';
 
@@ -23,6 +25,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     _emailController.dispose();
     _usernameController.dispose();
     _passwordController.dispose();
+    _passwordConfirmController.dispose();
     super.dispose();
   }
 
@@ -45,54 +48,68 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     }
   }
 
-  Widget _buildFormFields() {
+  Widget _buildFormFields(S s) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TextFormField(
           controller: _emailController,
-          decoration: const InputDecoration(
-            labelText: '이메일',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: s.email,
+            border: const OutlineInputBorder(),
           ),
           keyboardType: TextInputType.emailAddress,
           validator: (value) =>
-              (value == null || !value.contains('@')) ? '올바른 이메일을 입력하세요' : null,
+              (value == null || !value.contains('@')) ? s.invalidEmail : null,
         ),
         const SizedBox(height: 16),
         TextFormField(
           controller: _usernameController,
-          decoration: const InputDecoration(
-            labelText: '사용자명 (8~30자)',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: s.usernameLabel,
+            border: const OutlineInputBorder(),
           ),
           validator: (value) =>
               (value == null || value.length < 8 || value.length > 30)
-              ? '사용자명은 8~30자여야 합니다'
+              ? s.usernameRule
               : null,
         ),
         const SizedBox(height: 16),
         TextFormField(
           controller: _passwordController,
-          decoration: const InputDecoration(
-            labelText: '비밀번호 (영문+숫자 8자 이상)',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: s.passwordLabel,
+            border: const OutlineInputBorder(),
           ),
           obscureText: true,
           validator: (value) {
-            if (value == null || value.length < 8) return '8자 이상 입력하세요';
+            if (value == null || value.length < 8) return s.passwordMin;
             if (!RegExp(r'^(?=.*[A-Za-z])(?=.*\d).+$').hasMatch(value)) {
-              return '영문과 숫자를 포함해야 합니다';
+              return s.passwordRule;
             }
+            return null;
+          },
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          controller: _passwordConfirmController,
+          decoration: InputDecoration(
+            labelText: s.passwordConfirm,
+            border: const OutlineInputBorder(),
+          ),
+          obscureText: true,
+          validator: (value) {
+            if (value == null || value.isEmpty) return s.reenterPassword;
+            if (value != _passwordController.text) return s.passwordMismatch;
             return null;
           },
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           initialValue: _selectedCountry,
-          decoration: const InputDecoration(
-            labelText: '국가 선택',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: s.countrySelect,
+            border: const OutlineInputBorder(),
           ),
           items: _countries
               .map((c) => DropdownMenuItem(value: c, child: Text(c)))
@@ -107,10 +124,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S(ref.watch(localeProvider));
     final authState = ref.watch(authProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('회원가입')),
+      appBar: AppBar(title: Text(s.signupTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -118,13 +136,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildFormFields(),
+              _buildFormFields(s),
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: authState.isLoading ? null : _signup,
                 child: authState.isLoading
                     ? const CircularProgressIndicator()
-                    : const Text('회원가입'),
+                    : Text(s.signupTitle),
               ),
             ],
           ),

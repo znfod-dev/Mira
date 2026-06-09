@@ -299,6 +299,8 @@ as DateTime,
 mixin _$UserProfile {
 
  int get id; int get userId; String? get nickname; DateTime? get birthDate; String? get gender; String? get job; String? get hobbies; String? get familyComposition; String? get pets; String? get country;// "KR", "VN", "US", "JP", "WW"
+ String? get language;// "ko", "en", "ja", "vi", "zh"
+ bool? get memoryEnabled;// 대화 기억 on/off
  String? get profileImageUrl;
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
@@ -312,16 +314,16 @@ $UserProfileCopyWith<UserProfile> get copyWith => _$UserProfileCopyWithImpl<User
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.job, job) || other.job == job)&&(identical(other.hobbies, hobbies) || other.hobbies == hobbies)&&(identical(other.familyComposition, familyComposition) || other.familyComposition == familyComposition)&&(identical(other.pets, pets) || other.pets == pets)&&(identical(other.country, country) || other.country == country)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.job, job) || other.job == job)&&(identical(other.hobbies, hobbies) || other.hobbies == hobbies)&&(identical(other.familyComposition, familyComposition) || other.familyComposition == familyComposition)&&(identical(other.pets, pets) || other.pets == pets)&&(identical(other.country, country) || other.country == country)&&(identical(other.language, language) || other.language == language)&&(identical(other.memoryEnabled, memoryEnabled) || other.memoryEnabled == memoryEnabled)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,nickname,birthDate,gender,job,hobbies,familyComposition,pets,country,profileImageUrl);
+int get hashCode => Object.hash(runtimeType,id,userId,nickname,birthDate,gender,job,hobbies,familyComposition,pets,country,language,memoryEnabled,profileImageUrl);
 
 @override
 String toString() {
-  return 'UserProfile(id: $id, userId: $userId, nickname: $nickname, birthDate: $birthDate, gender: $gender, job: $job, hobbies: $hobbies, familyComposition: $familyComposition, pets: $pets, country: $country, profileImageUrl: $profileImageUrl)';
+  return 'UserProfile(id: $id, userId: $userId, nickname: $nickname, birthDate: $birthDate, gender: $gender, job: $job, hobbies: $hobbies, familyComposition: $familyComposition, pets: $pets, country: $country, language: $language, memoryEnabled: $memoryEnabled, profileImageUrl: $profileImageUrl)';
 }
 
 
@@ -332,7 +334,7 @@ abstract mixin class $UserProfileCopyWith<$Res>  {
   factory $UserProfileCopyWith(UserProfile value, $Res Function(UserProfile) _then) = _$UserProfileCopyWithImpl;
 @useResult
 $Res call({
- int id, int userId, String? nickname, DateTime? birthDate, String? gender, String? job, String? hobbies, String? familyComposition, String? pets, String? country, String? profileImageUrl
+ int id, int userId, String? nickname, DateTime? birthDate, String? gender, String? job, String? hobbies, String? familyComposition, String? pets, String? country, String? language, bool? memoryEnabled, String? profileImageUrl
 });
 
 
@@ -349,7 +351,7 @@ class _$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? nickname = freezed,Object? birthDate = freezed,Object? gender = freezed,Object? job = freezed,Object? hobbies = freezed,Object? familyComposition = freezed,Object? pets = freezed,Object? country = freezed,Object? profileImageUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? nickname = freezed,Object? birthDate = freezed,Object? gender = freezed,Object? job = freezed,Object? hobbies = freezed,Object? familyComposition = freezed,Object? pets = freezed,Object? country = freezed,Object? language = freezed,Object? memoryEnabled = freezed,Object? profileImageUrl = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -361,7 +363,9 @@ as String?,hobbies: freezed == hobbies ? _self.hobbies : hobbies // ignore: cast
 as String?,familyComposition: freezed == familyComposition ? _self.familyComposition : familyComposition // ignore: cast_nullable_to_non_nullable
 as String?,pets: freezed == pets ? _self.pets : pets // ignore: cast_nullable_to_non_nullable
 as String?,country: freezed == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
-as String?,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
+as String?,language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String?,memoryEnabled: freezed == memoryEnabled ? _self.memoryEnabled : memoryEnabled // ignore: cast_nullable_to_non_nullable
+as bool?,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -447,10 +451,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String? nickname,  DateTime? birthDate,  String? gender,  String? job,  String? hobbies,  String? familyComposition,  String? pets,  String? country,  String? profileImageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String? nickname,  DateTime? birthDate,  String? gender,  String? job,  String? hobbies,  String? familyComposition,  String? pets,  String? country,  String? language,  bool? memoryEnabled,  String? profileImageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gender,_that.job,_that.hobbies,_that.familyComposition,_that.pets,_that.country,_that.profileImageUrl);case _:
+return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gender,_that.job,_that.hobbies,_that.familyComposition,_that.pets,_that.country,_that.language,_that.memoryEnabled,_that.profileImageUrl);case _:
   return orElse();
 
 }
@@ -468,10 +472,10 @@ return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gende
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String? nickname,  DateTime? birthDate,  String? gender,  String? job,  String? hobbies,  String? familyComposition,  String? pets,  String? country,  String? profileImageUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String? nickname,  DateTime? birthDate,  String? gender,  String? job,  String? hobbies,  String? familyComposition,  String? pets,  String? country,  String? language,  bool? memoryEnabled,  String? profileImageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile():
-return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gender,_that.job,_that.hobbies,_that.familyComposition,_that.pets,_that.country,_that.profileImageUrl);case _:
+return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gender,_that.job,_that.hobbies,_that.familyComposition,_that.pets,_that.country,_that.language,_that.memoryEnabled,_that.profileImageUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -488,10 +492,10 @@ return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gende
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String? nickname,  DateTime? birthDate,  String? gender,  String? job,  String? hobbies,  String? familyComposition,  String? pets,  String? country,  String? profileImageUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String? nickname,  DateTime? birthDate,  String? gender,  String? job,  String? hobbies,  String? familyComposition,  String? pets,  String? country,  String? language,  bool? memoryEnabled,  String? profileImageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gender,_that.job,_that.hobbies,_that.familyComposition,_that.pets,_that.country,_that.profileImageUrl);case _:
+return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gender,_that.job,_that.hobbies,_that.familyComposition,_that.pets,_that.country,_that.language,_that.memoryEnabled,_that.profileImageUrl);case _:
   return null;
 
 }
@@ -503,7 +507,7 @@ return $default(_that.id,_that.userId,_that.nickname,_that.birthDate,_that.gende
 @JsonSerializable()
 
 class _UserProfile implements UserProfile {
-  const _UserProfile({required this.id, required this.userId, this.nickname, this.birthDate, this.gender, this.job, this.hobbies, this.familyComposition, this.pets, this.country, this.profileImageUrl});
+  const _UserProfile({required this.id, required this.userId, this.nickname, this.birthDate, this.gender, this.job, this.hobbies, this.familyComposition, this.pets, this.country, this.language, this.memoryEnabled, this.profileImageUrl});
   factory _UserProfile.fromJson(Map<String, dynamic> json) => _$UserProfileFromJson(json);
 
 @override final  int id;
@@ -517,6 +521,10 @@ class _UserProfile implements UserProfile {
 @override final  String? pets;
 @override final  String? country;
 // "KR", "VN", "US", "JP", "WW"
+@override final  String? language;
+// "ko", "en", "ja", "vi", "zh"
+@override final  bool? memoryEnabled;
+// 대화 기억 on/off
 @override final  String? profileImageUrl;
 
 /// Create a copy of UserProfile
@@ -532,16 +540,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.job, job) || other.job == job)&&(identical(other.hobbies, hobbies) || other.hobbies == hobbies)&&(identical(other.familyComposition, familyComposition) || other.familyComposition == familyComposition)&&(identical(other.pets, pets) || other.pets == pets)&&(identical(other.country, country) || other.country == country)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.job, job) || other.job == job)&&(identical(other.hobbies, hobbies) || other.hobbies == hobbies)&&(identical(other.familyComposition, familyComposition) || other.familyComposition == familyComposition)&&(identical(other.pets, pets) || other.pets == pets)&&(identical(other.country, country) || other.country == country)&&(identical(other.language, language) || other.language == language)&&(identical(other.memoryEnabled, memoryEnabled) || other.memoryEnabled == memoryEnabled)&&(identical(other.profileImageUrl, profileImageUrl) || other.profileImageUrl == profileImageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,nickname,birthDate,gender,job,hobbies,familyComposition,pets,country,profileImageUrl);
+int get hashCode => Object.hash(runtimeType,id,userId,nickname,birthDate,gender,job,hobbies,familyComposition,pets,country,language,memoryEnabled,profileImageUrl);
 
 @override
 String toString() {
-  return 'UserProfile(id: $id, userId: $userId, nickname: $nickname, birthDate: $birthDate, gender: $gender, job: $job, hobbies: $hobbies, familyComposition: $familyComposition, pets: $pets, country: $country, profileImageUrl: $profileImageUrl)';
+  return 'UserProfile(id: $id, userId: $userId, nickname: $nickname, birthDate: $birthDate, gender: $gender, job: $job, hobbies: $hobbies, familyComposition: $familyComposition, pets: $pets, country: $country, language: $language, memoryEnabled: $memoryEnabled, profileImageUrl: $profileImageUrl)';
 }
 
 
@@ -552,7 +560,7 @@ abstract mixin class _$UserProfileCopyWith<$Res> implements $UserProfileCopyWith
   factory _$UserProfileCopyWith(_UserProfile value, $Res Function(_UserProfile) _then) = __$UserProfileCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int userId, String? nickname, DateTime? birthDate, String? gender, String? job, String? hobbies, String? familyComposition, String? pets, String? country, String? profileImageUrl
+ int id, int userId, String? nickname, DateTime? birthDate, String? gender, String? job, String? hobbies, String? familyComposition, String? pets, String? country, String? language, bool? memoryEnabled, String? profileImageUrl
 });
 
 
@@ -569,7 +577,7 @@ class __$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? nickname = freezed,Object? birthDate = freezed,Object? gender = freezed,Object? job = freezed,Object? hobbies = freezed,Object? familyComposition = freezed,Object? pets = freezed,Object? country = freezed,Object? profileImageUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? nickname = freezed,Object? birthDate = freezed,Object? gender = freezed,Object? job = freezed,Object? hobbies = freezed,Object? familyComposition = freezed,Object? pets = freezed,Object? country = freezed,Object? language = freezed,Object? memoryEnabled = freezed,Object? profileImageUrl = freezed,}) {
   return _then(_UserProfile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -581,7 +589,9 @@ as String?,hobbies: freezed == hobbies ? _self.hobbies : hobbies // ignore: cast
 as String?,familyComposition: freezed == familyComposition ? _self.familyComposition : familyComposition // ignore: cast_nullable_to_non_nullable
 as String?,pets: freezed == pets ? _self.pets : pets // ignore: cast_nullable_to_non_nullable
 as String?,country: freezed == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
-as String?,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
+as String?,language: freezed == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String?,memoryEnabled: freezed == memoryEnabled ? _self.memoryEnabled : memoryEnabled // ignore: cast_nullable_to_non_nullable
+as bool?,profileImageUrl: freezed == profileImageUrl ? _self.profileImageUrl : profileImageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

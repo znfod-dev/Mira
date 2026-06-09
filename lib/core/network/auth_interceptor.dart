@@ -26,6 +26,14 @@ class AuthInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
+    // 로그인/회원가입 요청의 에러(예: 401 비번 틀림)는 토큰 만료가 아니므로
+    // 인터셉터가 건드리지 않고 화면에서 직접 처리하도록 그대로 넘긴다.
+    final path = err.requestOptions.path;
+    if (path.contains('/auth/api/login') || path.contains('/auth/api/signup')) {
+      handler.next(err);
+      return;
+    }
+
     final response = err.response;
     if (response != null) {
       final detail = response.data is Map ? response.data['detail'] : null;
@@ -55,6 +63,13 @@ class AuthInterceptor extends Interceptor {
         return;
       }
 
+      // 404 등은 호출부(repository)가 직접 처리하는 정상 흐름일 수 있으므로
+      // 전역 스낵바를 띄우지 않고 그대로 넘긴다. (예: 활성 대화 없음)
+      if (response.statusCode == 404) {
+        handler.next(err);
+        return;
+      }
+
       // 기타: Snackbar
       _showErrorSnackbar(message);
     }
@@ -63,8 +78,13 @@ class AuthInterceptor extends Interceptor {
   }
 
   NavigatorState? get _navigator {
-    final router = _ref.read(routerProvider);
-    return router.routerDelegate.navigatorKey.currentState;
+    try {
+      final router = _ref.read(routerProvider);
+      return router.routerDelegate.navigatorKey.currentState;
+    } catch (_) {
+      // dioProvider의 ref가 이미 dispose된 경우 등: 크래시 대신 무시
+      return null;
+    }
   }
 
   void _showSubscriptionBottomSheet() {
