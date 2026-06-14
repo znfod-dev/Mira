@@ -80,20 +80,18 @@ class _CreateDiarySheetState extends ConsumerState<CreateDiarySheet> {
                 return;
               }
               try {
-                final diary = await ref.read(chatProvider.notifier).createDiary(
-                  _titleController.text.trim(),
-                  _lengthType,
-                );
-                if (mounted) {
-                  Navigator.pop(context, diary);
-                }
-              } catch (e) {
-                if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('${s.createFailed}: $e')),
-                  );
-                }
-              }
+	                final diary = await ref.read(chatProvider.notifier).createDiary(
+	                  _titleController.text.trim(),
+	                  _lengthType,
+	                );
+	                if (!context.mounted) return;
+	                Navigator.pop(context, diary);
+	              } catch (e) {
+	                if (!context.mounted) return;
+	                ScaffoldMessenger.of(context).showSnackBar(
+	                  SnackBar(content: Text('${s.createFailed}: $e')),
+	                );
+	              }
             },
             child: Text(s.create),
           ),

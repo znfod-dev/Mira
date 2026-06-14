@@ -13,10 +13,23 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  final _personaNameController = TextEditingController();
   UserProfile? _profile;
+  PersonaSettings? _persona;
   bool _loading = true;
   Object? _error;
   bool _savingMemory = false;
+  bool _savingPersona = false;
+
+  static const _toneCodes = ['polite', 'casual', 'soft', 'cheerful'];
+  static const _personalityCodes = [
+    'warm',
+    'calm',
+    'honest',
+    'playful',
+    'practical',
+  ];
+  static const _depthCodes = ['light', 'balanced', 'deep'];
 
   @override
   void initState() {
@@ -24,12 +37,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     _load();
   }
 
+  @override
+  void dispose() {
+    _personaNameController.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
     try {
-      final profile = await ref.read(authRepositoryProvider).getProfile();
+      final repo = ref.read(authRepositoryProvider);
+      final profile = await repo.getProfile();
+      final persona = await repo.getPersona();
       if (!mounted) return;
       setState(() {
         _profile = profile;
+        _persona = persona;
+        _personaNameController.text = persona.displayName;
         _loading = false;
       });
     } catch (e) {
@@ -43,6 +66,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _setMemoryEnabled(bool value) async {
     final s = S(ref.read(localeProvider));
+    final isCurrentlyEnabled = _profile?.memoryEnabled ?? true;
+    if (value && !isCurrentlyEnabled) {
+      final accepted = await _confirmEnableMemory(s);
+      if (accepted != true || !mounted) return;
+    }
+
     setState(() => _savingMemory = true);
     try {
       final updated = await ref
@@ -63,7 +92,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _changeLanguage(AppLanguage lang) async {
     // 1. 앱(로컬) 언어 즉시 변경
-    ref.read(localeProvider.notifier).setLanguage(lang);
+    await ref.read(localeProvider.notifier).setLanguage(lang);
     // 2. 서버 프로필에도 저장 (메모리 언어 정확도). 실패해도 로컬 변경은 유지.
     try {
       final updated = await ref
@@ -73,6 +102,64 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     } catch (_) {
       // 서버 저장 실패는 조용히 무시 (다음 변경 때 다시 시도됨)
     }
+  }
+
+  String _toneLabel(S s, String code) {
+    return switch (code) {
+      'casual' => s.toneCasual,
+      'soft' => s.toneSoft,
+      'cheerful' => s.toneCheerful,
+      _ => s.tonePolite,
+    };
+  }
+
+  String _personalityLabel(S s, String code) {
+    return switch (code) {
+      'calm' => s.personalityCalm,
+      'honest' => s.personalityHonest,
+      'playful' => s.personalityPlayful,
+      'practical' => s.personalityPractical,
+      _ => s.personalityWarm,
+    };
+  }
+
+  String _depthLabel(S s, String code) {
+    return switch (code) {
+      'light' => s.depthLight,
+      'deep' => s.depthDeep,
+      _ => s.depthBalanced,
+    };
+  }
+
+  Future<bool> _updatePersonaField(Map<String, dynamic> data) async {
+    final s = S(ref.read(localeProvider));
+    setState(() => _savingPersona = true);
+    try {
+      final updated = await ref.read(authRepositoryProvider).updatePersona(data);
+      if (!mounted) return false;
+      setState(() {
+        _persona = updated;
+        _personaNameController.text = updated.displayName;
+        _savingPersona = false;
+      });
+      return true;
+    } catch (e) {
+      if (!mounted) return false;
+      setState(() => _savingPersona = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('${s.error}: $e')));
+      return false;
+    }
+  }
+
+  Future<void> _savePersonaName() async {
+    final saved = await _updatePersonaField({
+      'display_name': _personaNameController.text.trim(),
+    });
+    if (!mounted || !saved) return;
+    final s = S(ref.read(localeProvider));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(s.personaSaved)));
   }
 
   @override
@@ -113,6 +200,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           const SizedBox(height: 24),
           _buildLanguageSetting(s),
           const SizedBox(height: 16),
+          if (_persona != null) ...[
+            _buildPersonaSetting(s, _persona!),
+            const SizedBox(height: 16),
+          ],
           _buildMemorySetting(s, profile),
           const SizedBox(height: 24),
           _buildActionButtons(s),
@@ -148,15 +239,161 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
+  Widget _buildPersonaSetting(S s, PersonaSettings persona) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          s.personaSetting,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          s.personaSettingDesc,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 12,
+            height: 1.4,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _personaNameController,
+                maxLength: 20,
+                decoration: InputDecoration(
+                  labelText: s.personaName,
+                  border: const OutlineInputBorder(),
+                  counterText: '',
+                ),
+                onSubmitted: (_) => _savePersonaName(),
+              ),
+            ),
+            const SizedBox(width: 8),
+            IconButton.filledTonal(
+              onPressed: _savingPersona ? null : _savePersonaName,
+              icon: _savingPersona
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.save_outlined),
+              tooltip: s.personaSave,
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        _buildPersonaDropdown(
+          label: s.personaTone,
+          value: persona.toneCode,
+          values: _toneCodes,
+          labelOf: (code) => _toneLabel(s, code),
+          onChanged: (code) => _updatePersonaField({'tone_code': code}),
+        ),
+        const SizedBox(height: 12),
+        _buildPersonaDropdown(
+          label: s.personaPersonality,
+          value: persona.personalityCode,
+          values: _personalityCodes,
+          labelOf: (code) => _personalityLabel(s, code),
+          onChanged: (code) => _updatePersonaField({'personality_code': code}),
+        ),
+        const SizedBox(height: 12),
+        _buildPersonaDropdown(
+          label: s.personaDepth,
+          value: persona.depthCode,
+          values: _depthCodes,
+          labelOf: (code) => _depthLabel(s, code),
+          onChanged: (code) => _updatePersonaField({'depth_code': code}),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPersonaDropdown({
+    required String label,
+    required String value,
+    required List<String> values,
+    required String Function(String code) labelOf,
+    required Future<void> Function(String code) onChanged,
+  }) {
+    final safeValue = values.contains(value) ? value : values.first;
+    return DropdownButtonFormField<String>(
+      initialValue: safeValue,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+      ),
+      items: [
+        for (final code in values)
+          DropdownMenuItem(
+            value: code,
+            child: Text(labelOf(code)),
+          ),
+      ],
+      onChanged: _savingPersona
+          ? null
+          : (code) {
+              if (code != null && code != value) {
+                onChanged(code);
+              }
+            },
+    );
+  }
+
   Widget _buildMemorySetting(S s, UserProfile profile) {
-    return SwitchListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(s.memorySetting,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
-      subtitle: Text(s.memorySettingDesc,
-          style: const TextStyle(fontSize: 12, color: Colors.grey)),
-      value: profile.memoryEnabled ?? true,
-      onChanged: _savingMemory ? null : (v) => _setMemoryEnabled(v),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(
+            s.memorySetting,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+          subtitle: Text(
+            s.memorySettingDesc,
+            style: const TextStyle(fontSize: 12, color: Colors.grey),
+          ),
+          value: profile.memoryEnabled ?? true,
+          onChanged: _savingMemory ? null : (v) => _setMemoryEnabled(v),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 16, right: 16, top: 4),
+          child: Text(
+            s.memorySettingPolicy,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontSize: 12,
+              height: 1.4,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<bool?> _confirmEnableMemory(S s) {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(s.memoryConsentTitle),
+        content: Text(s.memoryConsentMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s.enableMemory),
+          ),
+        ],
+      ),
     );
   }
 

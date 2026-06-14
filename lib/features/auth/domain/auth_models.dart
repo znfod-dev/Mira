@@ -40,6 +40,21 @@ abstract class UserProfile with _$UserProfile {
 }
 
 @freezed
+abstract class PersonaSettings with _$PersonaSettings {
+  const factory PersonaSettings({
+    required int id,
+    required int userId,
+    required String displayName,
+    required String toneCode,
+    required String personalityCode,
+    required String depthCode,
+  }) = _PersonaSettings;
+
+  factory PersonaSettings.fromJson(Map<String, dynamic> json) =>
+      _$PersonaSettingsFromJson(json);
+}
+
+@freezed
 abstract class TokenResponse with _$TokenResponse {
   const factory TokenResponse({
     required String accessToken,

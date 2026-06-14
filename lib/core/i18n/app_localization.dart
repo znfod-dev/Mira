@@ -156,6 +156,67 @@ class S {
       'Miraが会話から学んだことを記憶し、より良くサポートします。オフにすると記憶の収集・利用を停止します。',
       'Mira ghi nhớ những gì học được từ cuộc trò chuyện để hỗ trợ bạn tốt hơn. Tắt để ngừng thu thập và sử dụng ký ức.',
       'Mira 会记住从对话中学到的内容以更好地帮助你。关闭后将停止收集和使用记忆。');
+  String get memorySettingPolicy => _t(
+      '일기와 대화에서 반복되는 관심사, 선호, 중요한 맥락만 저장합니다. 비밀번호나 결제 정보처럼 민감한 정보는 기억 대상으로 삼지 않으며, 언제든 끌 수 있습니다.',
+      'Mira stores only recurring interests, preferences, and important context from diaries and chats. Sensitive information such as passwords or payment details is not intended to be remembered, and you can turn this off anytime.',
+      '日記と会話から、繰り返し現れる関心・好み・重要な文脈だけを保存します。パスワードや決済情報のような機密情報は記憶対象にせず、いつでもオフにできます。',
+      'Mira chỉ lưu các mối quan tâm, sở thích và ngữ cảnh quan trọng lặp lại trong nhật ký và trò chuyện. Thông tin nhạy cảm như mật khẩu hoặc thanh toán không được dùng làm ký ức, và bạn có thể tắt bất cứ lúc nào.',
+      'Mira 只保存日记和对话中反复出现的兴趣、偏好和重要上下文。密码、支付信息等敏感内容不会作为记忆目标，你也可以随时关闭。');
+  String get memoryConsentTitle =>
+      _t('대화 기억 켜기', 'Turn on conversation memory', '会話の記憶をオン', 'Bật ghi nhớ hội thoại', '开启对话记忆');
+  String get memoryConsentMessage => _t(
+      '켜면 Mira가 앞으로의 일기와 대화에서 오래 도움이 되는 맥락을 저장하고 다음 대화에 참고합니다. 설정에서 언제든 끌 수 있습니다.',
+      'When enabled, Mira stores long-term helpful context from future diaries and chats and may use it in later conversations. You can turn it off anytime in settings.',
+      'オンにすると、Miraは今後の日記と会話から長く役立つ文脈を保存し、次の会話で参照します。設定でいつでもオフにできます。',
+      'Khi bật, Mira sẽ lưu ngữ cảnh hữu ích lâu dài từ nhật ký và cuộc trò chuyện sau này và có thể dùng trong các cuộc trò chuyện tiếp theo. Bạn có thể tắt bất cứ lúc nào trong cài đặt.',
+      '开启后，Mira 会从之后的日记和对话中保存长期有帮助的上下文，并可能在后续对话中参考。你可以随时在设置中关闭。');
+  String get enableMemory =>
+      _t('켜기', 'Turn on', 'オンにする', 'Bật', '开启');
+  String get personaSetting =>
+      _t('AI 친구', 'AI friend', 'AIフレンド', 'Bạn AI', 'AI朋友');
+  String get personaSettingDesc => _t(
+      'Mira의 이름, 말투, 성격을 고릅니다. 선택값은 안전한 방식으로만 대화 스타일에 반영됩니다.',
+      'Choose Mira’s name, tone, and personality. Choices only affect chat style through safe presets.',
+      'Miraの名前・話し方・性格を選びます。選択内容は安全なプリセットとして会話スタイルにだけ反映されます。',
+      'Chọn tên, giọng điệu và tính cách của Mira. Các lựa chọn chỉ ảnh hưởng đến phong cách trò chuyện qua mẫu an toàn.',
+      '选择 Mira 的名字、语气和性格。所选内容只会通过安全预设影响聊天风格。');
+  String get personaName =>
+      _t('이름', 'Name', '名前', 'Tên', '名字');
+  String get personaTone =>
+      _t('말투', 'Tone', '話し方', 'Giọng điệu', '语气');
+  String get personaPersonality =>
+      _t('성격', 'Personality', '性格', 'Tính cách', '性格');
+  String get personaDepth =>
+      _t('대화 깊이', 'Conversation depth', '会話の深さ', 'Độ sâu trò chuyện', '对话深度');
+  String get personaSave =>
+      _t('AI 친구 저장', 'Save AI friend', 'AIフレンドを保存', 'Lưu bạn AI', '保存AI朋友');
+  String get personaSaved =>
+      _t('AI 친구 설정이 저장되었습니다.', 'AI friend settings saved.',
+          'AIフレンド設定を保存しました。', 'Đã lưu cài đặt bạn AI.', 'AI朋友设置已保存。');
+  String get tonePolite =>
+      _t('다정한 존댓말', 'Warm polite', 'やさしい丁寧語', 'Lịch sự ấm áp', '温和礼貌');
+  String get toneCasual =>
+      _t('친근한 반말', 'Friendly casual', '親しいくだけた口調', 'Thân mật', '亲切随意');
+  String get toneSoft =>
+      _t('차분하고 부드럽게', 'Calm and soft', '落ち着いて柔らかく', 'Điềm tĩnh dịu dàng', '平静柔和');
+  String get toneCheerful =>
+      _t('밝고 편안하게', 'Bright and easygoing', '明るく気楽に', 'Tươi sáng thoải mái', '明快轻松');
+  String get personalityWarm =>
+      _t('다정한 친구', 'Warm friend', 'やさしい友だち', 'Người bạn ấm áp', '温暖朋友');
+  String get personalityCalm =>
+      _t('차분한 친구', 'Calm listener', '落ち着いた聞き手', 'Người lắng nghe điềm tĩnh', '平静倾听者');
+  String get personalityHonest =>
+      _t('솔직한 친구', 'Kindly honest', 'やさしく率直', 'Thành thật tử tế', '温柔坦诚');
+  String get personalityPlayful =>
+      _t('유쾌한 친구', 'Playful friend', '楽しい友だち', 'Người bạn vui vẻ', '有趣朋友');
+  String get personalityPractical =>
+      _t('현실적인 친구', 'Practical friend', '現実的な友だち', 'Người bạn thực tế', '务实朋友');
+  String get depthLight =>
+      _t('가볍게', 'Light', '軽め', 'Nhẹ nhàng', '轻松');
+  String get depthBalanced =>
+      _t('균형 있게', 'Balanced', 'バランスよく', 'Cân bằng', '平衡');
+  String get depthDeep =>
+      _t('조금 깊게', 'A little deeper', '少し深く', 'Sâu hơn một chút', '稍微深入');
 
   // ── 채팅 ──
   String get chatTitle =>
@@ -226,6 +287,64 @@ class S {
   String get titleHint => _t('제목', 'Title', 'タイトル', 'Tiêu đề', '标题');
   String get contentHint => _t('오늘 하루는 어땠나요?', 'How was your day?',
       '今日はどんな一日でしたか？', 'Hôm nay của bạn thế nào?', '今天过得怎么样？');
+
+  // ── 일기 편집 / 사진일기 ──
+  String get photoDiary =>
+      _t('사진일기', 'Photo Diary', '写真日記', 'Nhật ký ảnh', '照片日记');
+  String get chatDiary =>
+      _t('대화일기', 'Chat Diary', '会話日記', 'Nhật ký trò chuyện', '对话日记');
+  String get enterContent => _t('본문을 입력해주세요.', 'Please enter content.',
+      '本文を入力してください。', 'Vui lòng nhập nội dung.', '请输入正文。');
+  String get tagsMax => _t('태그는 최대 10개까지 입력할 수 있습니다.',
+      'You can add up to 10 tags.', 'タグは最大10個まで入力できます。',
+      'Bạn có thể thêm tối đa 10 thẻ.', '最多可添加10个标签。');
+  String get tagTooLong => _t('태그는 30자 이하로 입력해주세요.',
+      'Each tag must be 30 characters or fewer.', 'タグは30文字以下で入力してください。',
+      'Mỗi thẻ phải từ 30 ký tự trở xuống.', '每个标签不超过30个字符。');
+  String get editDiary =>
+      _t('일기 편집', 'Edit Diary', '日記を編集', 'Chỉnh sửa nhật ký', '编辑日记');
+  String get contentLabel =>
+      _t('본문', 'Content', '本文', 'Nội dung', '正文');
+  String get tagsLabel => _t('태그', 'Tags', 'タグ', 'Thẻ', '标签');
+  String get tagsHint => _t('카페, 친구, 노을', 'café, friend, sunset',
+      'カフェ, 友達, 夕焼け', 'cà phê, bạn bè, hoàng hôn', '咖啡馆, 朋友, 晚霞');
+  String get save => _t('저장', 'Save', '保存', 'Lưu', '保存');
+
+  // ── 사진 대화 큐 ──
+  String get photoUploadFailed => _t('사진 업로드 실패', 'Photo upload failed',
+      '写真のアップロードに失敗しました', 'Tải ảnh lên thất bại', '照片上传失败');
+  String get sendPhotoFirst => _t('첨부한 사진을 먼저 메시지로 전송해주세요.',
+      'Please send the attached photo as a message first.',
+      '添付した写真を先にメッセージで送信してください。',
+      'Vui lòng gửi ảnh đính kèm dưới dạng tin nhắn trước.',
+      '请先将附加的照片作为消息发送。');
+  String get pendingPhotosTitle => _t('안 다룬 사진이 있습니다',
+      'You have unaddressed photos', 'まだ扱っていない写真があります',
+      'Có ảnh chưa được đề cập', '有未处理的照片');
+  String pendingPhotosMsg(int count) => _t(
+      '안 다룬 사진 $count장을 일기에 넣을까요?',
+      'Add $count unaddressed photo(s) to the diary?',
+      '扱っていない写真$count枚を日記に入れますか？',
+      'Thêm $count ảnh chưa được đề cập vào nhật ký?',
+      '要将$count张未处理的照片加入日记吗？');
+  String get excludePhotos => _t('빼기', 'Exclude', '除く', 'Loại bỏ', '排除');
+  String get includePhotos => _t('넣기', 'Include', '入れる', 'Thêm vào', '加入');
+
+  // ── 번역 ──
+  String get translateTitle => _t('번역', 'Translate', '翻訳', 'Dịch', '翻译');
+  String get translateFailed => _t('번역 실패', 'Translation failed',
+      '翻訳に失敗しました', 'Dịch thất bại', '翻译失败');
+  String get translateSourceLang => _t('출발어', 'Source language',
+      '原文の言語', 'Ngôn ngữ nguồn', '源语言');
+  String get translateTargetLang => _t('도착어', 'Target language',
+      '訳文の言語', 'Ngôn ngữ đích', '目标语言');
+  String get translateResult => _t('번역 결과', 'Translation',
+      '翻訳結果', 'Kết quả dịch', '翻译结果');
+  String get translateInputHint => _t('번역할 내용을 입력하세요...',
+      'Enter text to translate...', '翻訳する内容を入力してください...',
+      'Nhập nội dung cần dịch...', '请输入要翻译的内容...');
+  String get translateAction =>
+      _t('번역하기', 'Translate', '翻訳する', 'Dịch', '翻译');
 
   // ── 날짜 형식 ──
   String fullDate(DateTime d) {

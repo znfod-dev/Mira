@@ -12,6 +12,7 @@ _MessageResponse _$MessageResponseFromJson(Map<String, dynamic> json) =>
       role: json['role'] as String,
       content: json['content'] as String,
       imageUrl: json['image_url'] as String?,
+      imageId: (json['image_id'] as num?)?.toInt(),
       createdAt: DateTime.parse(json['created_at'] as String),
     );
 
@@ -21,7 +22,26 @@ Map<String, dynamic> _$MessageResponseToJson(_MessageResponse instance) =>
       'role': instance.role,
       'content': instance.content,
       'image_url': instance.imageUrl,
+      'image_id': instance.imageId,
       'created_at': instance.createdAt.toIso8601String(),
+    };
+
+_PhotoQueueItem _$PhotoQueueItemFromJson(Map<String, dynamic> json) =>
+    _PhotoQueueItem(
+      id: (json['id'] as num).toInt(),
+      imageId: (json['image_id'] as num).toInt(),
+      imageUrl: json['image_url'] as String?,
+      status: json['status'] as String,
+      similarGroup: (json['similar_group'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$PhotoQueueItemToJson(_PhotoQueueItem instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'image_id': instance.imageId,
+      'image_url': instance.imageUrl,
+      'status': instance.status,
+      'similar_group': instance.similarGroup,
     };
 
 _ConversationResponse _$ConversationResponseFromJson(
@@ -87,6 +107,12 @@ _AiMessageResponse _$AiMessageResponseFromJson(Map<String, dynamic> json) =>
           : ConversationQualityInfo.fromJson(
               json['quality_info'] as Map<String, dynamic>,
             ),
+      currentFocusImageId: (json['current_focus_image_id'] as num?)?.toInt(),
+      photoQueue:
+          (json['photo_queue'] as List<dynamic>?)
+              ?.map((e) => PhotoQueueItem.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$AiMessageResponseToJson(_AiMessageResponse instance) =>
@@ -96,6 +122,38 @@ Map<String, dynamic> _$AiMessageResponseToJson(_AiMessageResponse instance) =>
       'image_url': instance.imageUrl,
       'created_at': instance.createdAt.toIso8601String(),
       'quality_info': instance.qualityInfo,
+      'current_focus_image_id': instance.currentFocusImageId,
+      'photo_queue': instance.photoQueue,
+    };
+
+_ImageUploadResponse _$ImageUploadResponseFromJson(Map<String, dynamic> json) =>
+    _ImageUploadResponse(
+      imageId: (json['image_id'] as num).toInt(),
+      imageUrl: json['image_url'] as String,
+      message: json['message'] as String?,
+    );
+
+Map<String, dynamic> _$ImageUploadResponseToJson(
+  _ImageUploadResponse instance,
+) => <String, dynamic>{
+  'image_id': instance.imageId,
+  'image_url': instance.imageUrl,
+  'message': instance.message,
+};
+
+_DiaryPhoto _$DiaryPhotoFromJson(Map<String, dynamic> json) => _DiaryPhoto(
+  imageId: (json['image_id'] as num).toInt(),
+  imageUrl: json['image_url'] as String,
+  sortOrder: (json['sort_order'] as num).toInt(),
+  aiCaption: json['ai_caption'] as String?,
+);
+
+Map<String, dynamic> _$DiaryPhotoToJson(_DiaryPhoto instance) =>
+    <String, dynamic>{
+      'image_id': instance.imageId,
+      'image_url': instance.imageUrl,
+      'sort_order': instance.sortOrder,
+      'ai_caption': instance.aiCaption,
     };
 
 _DiaryEntry _$DiaryEntryFromJson(Map<String, dynamic> json) => _DiaryEntry(
@@ -108,6 +166,14 @@ _DiaryEntry _$DiaryEntryFromJson(Map<String, dynamic> json) => _DiaryEntry(
   conversationId: (json['conversation_id'] as num?)?.toInt(),
   mood: json['mood'] as String?,
   summary: json['summary'] as String?,
+  source: json['source'] as String? ?? 'conversation',
+  tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  photos:
+      (json['photos'] as List<dynamic>?)
+          ?.map((e) => DiaryPhoto.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  photoCount: (json['photo_count'] as num?)?.toInt() ?? 0,
   createdAt: DateTime.parse(json['created_at'] as String),
 );
 
@@ -122,6 +188,10 @@ Map<String, dynamic> _$DiaryEntryToJson(_DiaryEntry instance) =>
       'conversation_id': instance.conversationId,
       'mood': instance.mood,
       'summary': instance.summary,
+      'source': instance.source,
+      'tags': instance.tags,
+      'photos': instance.photos,
+      'photo_count': instance.photoCount,
       'created_at': instance.createdAt.toIso8601String(),
     };
 

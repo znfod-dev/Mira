@@ -42,6 +42,31 @@ class DiaryRepository {
     return DiaryEntry.fromJson(response.data);
   }
 
+  // PATCH /diary/api/diaries/{id}
+  Future<DiaryEntry> updateDiary(
+    int id, {
+    String? title,
+    String? content,
+    List<String>? tags,
+    String? mood,
+  }) async {
+    final response = await _dio.patch(
+      '/diary/api/diaries/$id',
+      data: {
+        'title': ?title,
+        'content': ?content,
+        'tags': ?tags,
+        'mood': ?mood,
+      },
+    );
+    return DiaryEntry.fromJson(response.data);
+  }
+
+  // DELETE /diary/api/diaries/{id}
+  Future<void> deleteDiary(int id) async {
+    await _dio.delete('/diary/api/diaries/$id');
+  }
+
   // GET /diary/api/conversations/active
   Future<ConversationResponse?> getActiveConversation(String entryDate) async {
     try {
@@ -71,19 +96,23 @@ class DiaryRepository {
     int conversationId, {
     required String content,
     String? imageUrl,
+    int? newImageId,
+    int? focusImageId,
   }) async {
     final response = await _dio.post(
       '/diary/api/conversations/$conversationId/messages',
       data: {
         'content': content,
         'image_url': ?imageUrl,
+        'new_image_id': ?newImageId,
+        'focus_image_id': ?focusImageId,
       },
     );
     return AiMessageResponse.fromJson(response.data);
   }
 
   // POST /diary/api/images/upload
-  Future<String> uploadImage(File file) async {
+  Future<ImageUploadResponse> uploadImage(File file) async {
     final formData = FormData.fromMap({
       'file': await MultipartFile.fromFile(file.path),
     });
@@ -91,7 +120,35 @@ class DiaryRepository {
       '/diary/api/images/upload',
       data: formData,
     );
-    return response.data['image_url'];
+    return ImageUploadResponse.fromJson(response.data);
+  }
+
+  // POST /diary/api/conversations/{id}/photos/skip
+  Future<List<PhotoQueueItem>> skipPendingPhotos(
+    int conversationId,
+    List<int> imageIds,
+  ) async {
+    final response = await _dio.post(
+      '/diary/api/conversations/$conversationId/photos/skip',
+      data: {'image_ids': imageIds},
+    );
+    return (response.data['photo_queue'] as List<dynamic>)
+        .map((e) => PhotoQueueItem.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  // POST /diary/api/conversations/{id}/photos/include-pending
+  Future<List<PhotoQueueItem>> includePendingPhotos(
+    int conversationId,
+    List<int> imageIds,
+  ) async {
+    final response = await _dio.post(
+      '/diary/api/conversations/$conversationId/photos/include-pending',
+      data: {'image_ids': imageIds},
+    );
+    return (response.data['photo_queue'] as List<dynamic>)
+        .map((e) => PhotoQueueItem.fromJson(e as Map<String, dynamic>))
+        .toList();
   }
 
   // POST /diary/api/conversations/{id}/complete

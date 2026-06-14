@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mira/core/i18n/app_localization.dart';
 import 'package:mira/features/translate/data/translate_repository.dart';
 
 class TranslateScreen extends ConsumerStatefulWidget {
@@ -39,7 +40,9 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('번역 실패: $e')),
+          SnackBar(
+              content:
+                  Text('${S(ref.read(localeProvider)).translateFailed}: $e')),
         );
       }
     } finally {
@@ -56,6 +59,7 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
   }
 
   Widget _buildLanguageSelector() {
+    final s = S(ref.watch(localeProvider));
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -68,7 +72,7 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
             onChanged: (val) {
               if (val != null) setState(() => _sourceLang = val);
             },
-            decoration: const InputDecoration(labelText: '출발어'),
+            decoration: InputDecoration(labelText: s.translateSourceLang),
           ),
         ),
         IconButton(
@@ -84,7 +88,7 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
             onChanged: (val) {
               if (val != null) setState(() => _targetLang = val);
             },
-            decoration: const InputDecoration(labelText: '도착어'),
+            decoration: InputDecoration(labelText: s.translateTargetLang),
           ),
         ),
       ],
@@ -93,11 +97,13 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
 
   Widget _buildResult() {
     if (_result.isEmpty) return const SizedBox.shrink();
+    final s = S(ref.watch(localeProvider));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
-        const Text('번역 결과', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(s.translateResult,
+            style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Container(
           width: double.infinity,
@@ -115,8 +121,9 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S(ref.watch(localeProvider));
     return Scaffold(
-      appBar: AppBar(title: const Text('번역')),
+      appBar: AppBar(title: Text(s.translateTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -127,9 +134,9 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
             TextField(
               controller: _inputController,
               maxLines: 5,
-              decoration: const InputDecoration(
-                hintText: '번역할 내용을 입력하세요...',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: s.translateInputHint,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
@@ -141,7 +148,7 @@ class _TranslateScreenState extends ConsumerState<TranslateScreen> {
                       width: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('번역하기'),
+                  : Text(s.translateAction),
             ),
             _buildResult(),
           ],

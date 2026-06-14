@@ -33,7 +33,7 @@ final class ChatNotifierProvider
   ChatNotifier create() => ChatNotifier();
 }
 
-String _$chatNotifierHash() => r'0ce761df7dab6bc10a92ae6d2157b1cf8666ec45';
+String _$chatNotifierHash() => r'dff8c5a006321b90bcc75a863bb129b6a5243aea';
 
 abstract class _$ChatNotifier extends $AsyncNotifier<ConversationResponse?> {
   FutureOr<ConversationResponse?> build();

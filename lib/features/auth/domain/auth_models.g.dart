@@ -61,6 +61,26 @@ Map<String, dynamic> _$UserProfileToJson(_UserProfile instance) =>
       'profile_image_url': instance.profileImageUrl,
     };
 
+_PersonaSettings _$PersonaSettingsFromJson(Map<String, dynamic> json) =>
+    _PersonaSettings(
+      id: (json['id'] as num).toInt(),
+      userId: (json['user_id'] as num).toInt(),
+      displayName: json['display_name'] as String,
+      toneCode: json['tone_code'] as String,
+      personalityCode: json['personality_code'] as String,
+      depthCode: json['depth_code'] as String,
+    );
+
+Map<String, dynamic> _$PersonaSettingsToJson(_PersonaSettings instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'user_id': instance.userId,
+      'display_name': instance.displayName,
+      'tone_code': instance.toneCode,
+      'personality_code': instance.personalityCode,
+      'depth_code': instance.depthCode,
+    };
+
 _TokenResponse _$TokenResponseFromJson(Map<String, dynamic> json) =>
     _TokenResponse(
       accessToken: json['access_token'] as String,

@@ -601,6 +601,284 @@ as String?,
 
 
 /// @nodoc
+mixin _$PersonaSettings {
+
+ int get id; int get userId; String get displayName; String get toneCode; String get personalityCode; String get depthCode;
+/// Create a copy of PersonaSettings
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PersonaSettingsCopyWith<PersonaSettings> get copyWith => _$PersonaSettingsCopyWithImpl<PersonaSettings>(this as PersonaSettings, _$identity);
+
+  /// Serializes this PersonaSettings to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonaSettings&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.toneCode, toneCode) || other.toneCode == toneCode)&&(identical(other.personalityCode, personalityCode) || other.personalityCode == personalityCode)&&(identical(other.depthCode, depthCode) || other.depthCode == depthCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,userId,displayName,toneCode,personalityCode,depthCode);
+
+@override
+String toString() {
+  return 'PersonaSettings(id: $id, userId: $userId, displayName: $displayName, toneCode: $toneCode, personalityCode: $personalityCode, depthCode: $depthCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PersonaSettingsCopyWith<$Res>  {
+  factory $PersonaSettingsCopyWith(PersonaSettings value, $Res Function(PersonaSettings) _then) = _$PersonaSettingsCopyWithImpl;
+@useResult
+$Res call({
+ int id, int userId, String displayName, String toneCode, String personalityCode, String depthCode
+});
+
+
+
+
+}
+/// @nodoc
+class _$PersonaSettingsCopyWithImpl<$Res>
+    implements $PersonaSettingsCopyWith<$Res> {
+  _$PersonaSettingsCopyWithImpl(this._self, this._then);
+
+  final PersonaSettings _self;
+  final $Res Function(PersonaSettings) _then;
+
+/// Create a copy of PersonaSettings
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? displayName = null,Object? toneCode = null,Object? personalityCode = null,Object? depthCode = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as String,toneCode: null == toneCode ? _self.toneCode : toneCode // ignore: cast_nullable_to_non_nullable
+as String,personalityCode: null == personalityCode ? _self.personalityCode : personalityCode // ignore: cast_nullable_to_non_nullable
+as String,depthCode: null == depthCode ? _self.depthCode : depthCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PersonaSettings].
+extension PersonaSettingsPatterns on PersonaSettings {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PersonaSettings value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PersonaSettings() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PersonaSettings value)  $default,){
+final _that = this;
+switch (_that) {
+case _PersonaSettings():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PersonaSettings value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PersonaSettings() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int userId,  String displayName,  String toneCode,  String personalityCode,  String depthCode)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PersonaSettings() when $default != null:
+return $default(_that.id,_that.userId,_that.displayName,_that.toneCode,_that.personalityCode,_that.depthCode);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int userId,  String displayName,  String toneCode,  String personalityCode,  String depthCode)  $default,) {final _that = this;
+switch (_that) {
+case _PersonaSettings():
+return $default(_that.id,_that.userId,_that.displayName,_that.toneCode,_that.personalityCode,_that.depthCode);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int userId,  String displayName,  String toneCode,  String personalityCode,  String depthCode)?  $default,) {final _that = this;
+switch (_that) {
+case _PersonaSettings() when $default != null:
+return $default(_that.id,_that.userId,_that.displayName,_that.toneCode,_that.personalityCode,_that.depthCode);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PersonaSettings implements PersonaSettings {
+  const _PersonaSettings({required this.id, required this.userId, required this.displayName, required this.toneCode, required this.personalityCode, required this.depthCode});
+  factory _PersonaSettings.fromJson(Map<String, dynamic> json) => _$PersonaSettingsFromJson(json);
+
+@override final  int id;
+@override final  int userId;
+@override final  String displayName;
+@override final  String toneCode;
+@override final  String personalityCode;
+@override final  String depthCode;
+
+/// Create a copy of PersonaSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PersonaSettingsCopyWith<_PersonaSettings> get copyWith => __$PersonaSettingsCopyWithImpl<_PersonaSettings>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PersonaSettingsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonaSettings&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.toneCode, toneCode) || other.toneCode == toneCode)&&(identical(other.personalityCode, personalityCode) || other.personalityCode == personalityCode)&&(identical(other.depthCode, depthCode) || other.depthCode == depthCode));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,userId,displayName,toneCode,personalityCode,depthCode);
+
+@override
+String toString() {
+  return 'PersonaSettings(id: $id, userId: $userId, displayName: $displayName, toneCode: $toneCode, personalityCode: $personalityCode, depthCode: $depthCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PersonaSettingsCopyWith<$Res> implements $PersonaSettingsCopyWith<$Res> {
+  factory _$PersonaSettingsCopyWith(_PersonaSettings value, $Res Function(_PersonaSettings) _then) = __$PersonaSettingsCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, int userId, String displayName, String toneCode, String personalityCode, String depthCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$PersonaSettingsCopyWithImpl<$Res>
+    implements _$PersonaSettingsCopyWith<$Res> {
+  __$PersonaSettingsCopyWithImpl(this._self, this._then);
+
+  final _PersonaSettings _self;
+  final $Res Function(_PersonaSettings) _then;
+
+/// Create a copy of PersonaSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? displayName = null,Object? toneCode = null,Object? personalityCode = null,Object? depthCode = null,}) {
+  return _then(_PersonaSettings(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as int,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as String,toneCode: null == toneCode ? _self.toneCode : toneCode // ignore: cast_nullable_to_non_nullable
+as String,personalityCode: null == personalityCode ? _self.personalityCode : personalityCode // ignore: cast_nullable_to_non_nullable
+as String,depthCode: null == depthCode ? _self.depthCode : depthCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$TokenResponse {
 
  String get accessToken; String get tokenType; UserInfo get user;
